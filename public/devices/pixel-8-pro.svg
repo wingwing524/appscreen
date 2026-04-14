@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960" fill="none">
+  <defs>
+    <mask id="screenMask">
+      <rect width="540" height="960" fill="white"/>
+      <rect x="42" y="58" width="456" height="844" rx="16" ry="16" fill="black"/>
+    </mask>
+  </defs>
+  <g mask="url(#screenMask)">
+    <rect x="4" y="4" width="532" height="952" rx="46" ry="46" fill="#1d1d1d" stroke="#383838" stroke-width="2"/>
+    <rect x="10" y="10" width="520" height="940" rx="42" ry="42" fill="#0d0d0d"/>
+  </g>
+  <circle cx="270" cy="34" r="7" fill="#0d0d0d" stroke="#222" stroke-width="0.5"/>
+  <circle cx="270" cy="34" r="3.5" fill="#1a1a2e"/>
+  <rect x="534" y="240" width="6" height="60" rx="3" ry="3" fill="#2a2a2a"/>
+  <rect x="534" y="180" width="6" height="40" rx="3" ry="3" fill="#2a2a2a"/>
+  <rect x="42" y="58" width="456" height="844" rx="16" ry="16" fill="none" stroke="#333" stroke-width="0.5"/>
+  <rect x="210" y="920" width="120" height="4" rx="2" ry="2" fill="#333"/>
+</svg>
