@@ -1,0 +1,11 @@
+[    6748ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[    6884ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[   22188ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[   22932ms] [LOG] [Fast Refresh] done in 852ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[   23155ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:3000/register:0
+[  210706ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  212412ms] [LOG] [Fast Refresh] done in 1808ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  213734ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  214909ms] [LOG] [Fast Refresh] done in 1279ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  215214ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  216088ms] [LOG] [Fast Refresh] done in 988ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431

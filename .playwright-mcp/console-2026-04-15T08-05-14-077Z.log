@@ -1,0 +1,74 @@
+[     133ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[     375ms] [LOG] [Fast Refresh] done in 355ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[     390ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/editor/da44ee16-93c6-47ad-80db-30ab21a097cb:0
+[     476ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[     515ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[     682ms] InvalidCharacterError: Failed to execute 'btoa' on 'Window': The string to be encoded contains characters outside of the Latin1 range.
+    at placeholderSvg (http://localhost:3000/_next/static/chunks/appscreen_src_05u2oc5._.js:4332:41)
+    at module evaluation (http://localhost:3000/_next/static/chunks/appscreen_src_05u2oc5._.js:4340:23)
+    at http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1307:27
+    at runModuleExecutionHooks (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1636:13)
+    at instantiateModuleShared (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1305:9)
+    at instantiateModule (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1621:12)
+    at getOrInstantiateModuleFromParent (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1604:12)
+    at DevContext.esmImport [as i] (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:278:20)
+    at module evaluation (http://localhost:3000/_next/static/chunks/appscreen_src_05u2oc5._.js:4473:184)
+    at http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1307:27
+    at runModuleExecutionHooks (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1636:13)
+    at instantiateModuleShared (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1305:9)
+    at instantiateModule (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1621:12)
+    at getOrInstantiateModuleFromParent (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1604:12)
+    at DevContext.esmImport [as i] (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:278:20)
+    at module evaluation (http://localhost:3000/_next/static/chunks/appscreen_src_05u2oc5._.js:4848:237)
+    at http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1307:27
+    at runModuleExecutionHooks (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1636:13)
+    at instantiateModuleShared (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1305:9)
+    at instantiateModule (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1621:12)
+    at getOrInstantiateModuleFromParent (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1604:12)
+    at DevContext.esmImport [as i] (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:278:20)
+    at module evaluation (http://localhost:3000/_next/static/chunks/appscreen_src_05u2oc5._.js:5835:220)
+    at http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1307:27
+    at runModuleExecutionHooks (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1636:13)
+    at instantiateModuleShared (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1305:9)
+    at instantiateModule (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1621:12)
+    at getOrInstantiateModuleFromParent (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1604:12)
+    at DevContext.esmImport [as i] (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:278:20)
+    at module evaluation (http://localhost:3000/_next/static/chunks/appscreen_src_05u2oc5._.js:5991:198)
+    at http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1307:27
+    at runModuleExecutionHooks (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1636:13)
+    at instantiateModuleShared (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1305:9)
+    at instantiateModule (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1621:12)
+    at getOrInstantiateModuleFromParent (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1604:12)
+    at DevContext.esmImport [as i] (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:278:20)
+    at module evaluation (http://localhost:3000/_next/static/chunks/appscreen_src_05u2oc5._.js:10106:205)
+    at http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1307:27
+    at runModuleExecutionHooks (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1636:13)
+    at instantiateModuleShared (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1305:9)
+    at instantiateModule (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1621:12)
+    at getOrInstantiateModuleFromParent (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:1604:12)
+    at DevContext.commonJsRequire [as r] (http://localhost:3000/_next/static/chunks/turbopack-appscreen_11rk73m._.js:299:12)
+    at requireModule (http://localhost:3000/_next/static/chunks/10h5_next_dist_compiled_react-server-dom-turbopack_0ktr2yj._.js:95:84)
+    at initializeModuleChunk (http://localhost:3000/_next/static/chunks/10h5_next_dist_compiled_react-server-dom-turbopack_0ktr2yj._.js:1110:25)
+    at resolveModuleChunk (http://localhost:3000/_next/static/chunks/10h5_next_dist_compiled_react-server-dom-turbopack_0ktr2yj._.js:1030:43)
+    at http://localhost:3000/_next/static/chunks/10h5_next_dist_compiled_react-server-dom-turbopack_0ktr2yj._.js:1758:24
+[   39586ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[   39618ms] [WARNING] [Fast Refresh] performing full reload
+
+Fast Refresh will perform a full reload when you edit a file that's imported by modules outside of the React rendering tree.
+You might have a file which exports a React component but also exports a value that is imported by a non-React component file.
+Consider migrating the non-React component export to a separate file and importing it into both files.
+
+It is also possible the parent component of the component you edited is a class component, which disables Fast Refresh.
+Fast Refresh requires at least one parent function component in your React tree. @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[   39620ms] [WARNING] [Fast Refresh] performing full reload because your application had an unrecoverable error @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[   39620ms] [LOG] [Fast Refresh] done in 134ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[   39787ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[   39990ms] [LOG] [Fast Refresh] done in 311ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[   40121ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[   40170ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[   40374ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[   40533ms] [LOG] [Fast Refresh] done in 259ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[   70365ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[   70411ms] [LOG] [Fast Refresh] done in 147ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[   70538ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[   70559ms] [LOG] [Fast Refresh] done in 129ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431

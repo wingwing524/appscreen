@@ -1,0 +1,54 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e84]:
+    - complementary [ref=e85]:
+      - link "ScreenCraft" [ref=e87] [cursor=pointer]:
+        - /url: /projects
+      - navigation [ref=e88]:
+        - link "Projects" [ref=e89] [cursor=pointer]:
+          - /url: /projects
+          - img [ref=e90]
+          - text: Projects
+        - link "Templates" [ref=e95] [cursor=pointer]:
+          - /url: /templates
+          - img [ref=e96]
+          - text: Templates
+        - link "Billing" [ref=e100] [cursor=pointer]:
+          - /url: /billing
+          - img [ref=e101]
+          - text: Billing
+        - link "Account" [ref=e103] [cursor=pointer]:
+          - /url: /account
+          - img [ref=e104]
+          - text: Account
+      - button "Sign out" [ref=e108]:
+        - img [ref=e109]
+        - text: Sign out
+    - generic [ref=e112]:
+      - banner [ref=e113]:
+        - generic [ref=e114]:
+          - generic [ref=e115]:
+            - img [ref=e116]
+            - text: 5 credits
+          - generic [ref=e121]:
+            - generic [ref=e123]: TU
+            - generic [ref=e124]: Test User
+      - main [ref=e125]:
+        - generic [ref=e126]:
+          - generic [ref=e127]:
+            - generic [ref=e128]:
+              - heading "Projects" [level=1] [ref=e129]
+              - paragraph [ref=e130]: Create and manage your app screenshot projects
+            - button "New Project" [ref=e131]:
+              - img
+              - text: New Project
+          - generic [ref=e132]:
+            - img [ref=e133]
+            - heading "No projects yet" [level=3] [ref=e138]
+            - paragraph [ref=e139]: Create your first project to get started
+            - button "New Project" [ref=e140]:
+              - img
+              - text: New Project
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e38] [cursor=pointer]:
+    - img [ref=e39]
+  - alert [ref=e42]

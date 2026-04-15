@@ -1,0 +1,54 @@
+[     146ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[     219ms] [LOG] [Fast Refresh] done in 176ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[     357ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[     442ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[     693ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[     804ms] [LOG] [Fast Refresh] done in 216ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[   93657ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[   93737ms] [LOG] [Fast Refresh] done in 130ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  109277ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  109321ms] [LOG] [Fast Refresh] done in 119ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  109432ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  109459ms] [LOG] [Fast Refresh] done in 131ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  117731ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  118017ms] [LOG] [Fast Refresh] done in 332ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  156640ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  156706ms] [LOG] [Fast Refresh] done in 161ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  156827ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  156837ms] [LOG] [Fast Refresh] done in 117ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  292542ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  292831ms] [LOG] [Fast Refresh] done in 184ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  293067ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  293101ms] [LOG] [Fast Refresh] done in 136ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  293388ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  293395ms] [LOG] [Fast Refresh] done in 114ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  293596ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  293638ms] [LOG] [Fast Refresh] done in 142ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  318189ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  318565ms] [LOG] [Fast Refresh] done in 476ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  318690ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  318692ms] [LOG] [Fast Refresh] done in 109ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  318907ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  318950ms] [LOG] [Fast Refresh] done in 147ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  337381ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  337672ms] [LOG] [Fast Refresh] done in 390ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  337787ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  337801ms] [LOG] [Fast Refresh] done in 115ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  394658ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  394731ms] [LOG] [Fast Refresh] done in 173ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  394858ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  394874ms] [LOG] [Fast Refresh] done in 125ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  438522ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  438548ms] [LOG] [Fast Refresh] done in 127ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  438678ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  438688ms] [LOG] [Fast Refresh] done in 124ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  494280ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  494342ms] [LOG] [Fast Refresh] done in 131ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  513115ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  513131ms] [LOG] [Fast Refresh] done in 94ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  513256ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  513272ms] [LOG] [Fast Refresh] done in 121ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  559186ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  559400ms] [LOG] [Fast Refresh] done in 315ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  559508ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  559529ms] [LOG] [Fast Refresh] done in 125ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431

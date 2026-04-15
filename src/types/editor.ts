@@ -7,7 +7,7 @@ export interface SlideData {
 
 export interface PlaceholderMeta {
   id: string;
-  type: "screenshot" | "title" | "subtitle" | "icon" | "background";
+  type: "image" | "text" | "icon" | "background";
   label: string;
   description: string;
 }

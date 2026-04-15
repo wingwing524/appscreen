@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import type { AnyLayer, BackgroundConfig } from "@/lib/editor/types";
+import { Upload, ImageIcon } from "lucide-react";
 
 const PRESET_GRADIENTS = [
   { from: "#667eea", to: "#764ba2", name: "Purple" },
@@ -31,23 +32,64 @@ interface Props {
 export function BackgroundPanel({ layer, onChange }: Props) {
   const config = layer.config as BackgroundConfig;
 
+  const handleImageUpload = () => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+    input.onchange = (e) => {
+      const file = (e.target as HTMLInputElement).files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        onChange({ imageUrl: ev.target?.result as string });
+      };
+      reader.readAsDataURL(file);
+    };
+    input.click();
+  };
+
   return (
     <div className="space-y-4">
-      {/* Style selector */}
+      {/* Panoramic style toggle */}
       <div className="space-y-2">
-        <Label className="text-xs">Background Style</Label>
+        <Label className="text-xs">Panoramic style</Label>
+        <button
+          onClick={() => onChange({ panoramic: !config.panoramic })}
+          className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+            config.panoramic
+              ? "bg-primary text-primary-foreground"
+              : "hover:bg-muted"
+          }`}
+        >
+          Panoramic background
+        </button>
+      </div>
+
+      {/* Background style selector */}
+      <div className="space-y-2">
+        <Label className="text-xs">Background style</Label>
         <div className="flex gap-1">
           {(["solid", "gradient", "image"] as const).map((style) => (
             <button
               key={style}
               onClick={() => onChange({ style })}
-              className={`flex-1 rounded-md border px-2 py-1.5 text-xs font-medium capitalize transition-colors ${
+              className={`flex h-9 w-9 items-center justify-center rounded-md border transition-colors ${
                 config.style === style
                   ? "bg-primary text-primary-foreground"
                   : "hover:bg-muted"
               }`}
+              title={style}
             >
-              {style}
+              {style === "solid" && (
+                <div className="h-4 w-4 rounded-full border" style={{ backgroundColor: config.solidColor }} />
+              )}
+              {style === "gradient" && (
+                <div
+                  className="h-4 w-4 rounded-full"
+                  style={{ background: `linear-gradient(135deg, ${config.gradientFrom}, ${config.gradientTo})` }}
+                />
+              )}
+              {style === "image" && <ImageIcon className="h-4 w-4" />}
             </button>
           ))}
         </div>
@@ -158,51 +200,68 @@ export function BackgroundPanel({ layer, onChange }: Props) {
         </div>
       )}
 
-      {/* Image */}
+      {/* Image background */}
       {config.style === "image" && (
-        <div className="space-y-2">
-          <Button
-            variant="outline"
-            size="sm"
-            className="w-full"
-            onClick={() => {
-              const input = document.createElement("input");
-              input.type = "file";
-              input.accept = "image/*";
-              input.onchange = (e) => {
-                const file = (e.target as HTMLInputElement).files?.[0];
-                if (!file) return;
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                  onChange({ imageUrl: ev.target?.result as string });
-                };
-                reader.readAsDataURL(file);
-              };
-              input.click();
-            }}
-          >
-            Upload Background Image
-          </Button>
-          {config.imageUrl && (
-            <div className="space-y-2">
-              <Label className="text-xs">Position</Label>
-              <div className="flex gap-1">
-                {(["center", "top", "bottom", "stretch"] as const).map((pos) => (
-                  <button
-                    key={pos}
-                    onClick={() => onChange({ imagePosition: pos })}
-                    className={`flex-1 rounded-md border px-1 py-1 text-xs capitalize ${
-                      config.imagePosition === pos
-                        ? "bg-primary text-primary-foreground"
-                        : "hover:bg-muted"
-                    }`}
-                  >
-                    {pos}
-                  </button>
-                ))}
+        <div className="space-y-3">
+          <Label className="text-xs">Background image</Label>
+
+          {/* Image preview + controls side by side */}
+          <div className="flex gap-3">
+            {config.imageUrl ? (
+              <div className="h-24 w-24 shrink-0 overflow-hidden rounded-md border bg-muted/30">
+                <img
+                  src={config.imageUrl}
+                  alt="Background"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            ) : (
+              <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-md border bg-muted/30">
+                <ImageIcon className="h-8 w-8 text-muted-foreground/30" />
+              </div>
+            )}
+            <div className="flex flex-1 flex-col gap-2">
+              <div className="space-y-1">
+                <Label className="text-xs">Vertical position</Label>
+                <select
+                  value={config.imagePosition}
+                  onChange={(e) =>
+                    onChange({
+                      imagePosition: e.target.value as BackgroundConfig["imagePosition"],
+                    })
+                  }
+                  className="flex h-7 w-full rounded-md border border-input bg-background px-2 text-xs"
+                >
+                  <option value="center">Center</option>
+                  <option value="top">Top</option>
+                  <option value="bottom">Bottom</option>
+                  <option value="stretch">Stretch</option>
+                </select>
+              </div>
+              <div className="space-y-1">
+                <Label className="text-xs">Image rotation</Label>
+                <select
+                  className="flex h-7 w-full rounded-md border border-input bg-background px-2 text-xs"
+                  defaultValue="none"
+                >
+                  <option value="none">None</option>
+                  <option value="90">90°</option>
+                  <option value="180">180°</option>
+                  <option value="270">270°</option>
+                </select>
               </div>
             </div>
-          )}
+          </div>
+
+          <Button
+            variant="default"
+            size="sm"
+            className="w-full"
+            onClick={handleImageUpload}
+          >
+            <Upload className="mr-2 h-3.5 w-3.5" />
+            New background
+          </Button>
         </div>
       )}
     </div>

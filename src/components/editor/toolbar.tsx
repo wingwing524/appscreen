@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { ExportDialog } from "./export-dialog";
+import { LocalizeDialog } from "./localize-dialog";
 
 export function Toolbar() {
   const zoomLevel = useEditorStore((s) => s.zoomLevel);
@@ -75,6 +76,7 @@ export function Toolbar() {
       </div>
 
       <div className="flex items-center gap-2">
+        <LocalizeDialog />
         <ExportDialog />
         <div className="mx-1 h-4 w-px bg-border" />
         {isSaving ? (

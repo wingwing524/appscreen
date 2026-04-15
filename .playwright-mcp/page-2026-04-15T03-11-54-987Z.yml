@@ -1,0 +1,35 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - banner [ref=e3]:
+      - link "ScreenCraft" [ref=e4] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e5]:
+        - link "Sign in" [ref=e6] [cursor=pointer]:
+          - /url: /login
+        - link "Get Started" [ref=e7] [cursor=pointer]:
+          - /url: /register
+    - main [ref=e8]:
+      - generic [ref=e9]:
+        - heading "App Store Screenshots Made Simple" [level=1] [ref=e10]:
+          - text: App Store Screenshots
+          - text: Made Simple
+        - paragraph [ref=e11]: Create professional screenshots for iOS App Store and Google Play in minutes. Figma-like editor, device mockups, AI-powered text and backgrounds.
+        - generic [ref=e12]:
+          - link "Start Creating Free" [ref=e13] [cursor=pointer]:
+            - /url: /register
+          - link "Browse Templates" [ref=e14] [cursor=pointer]:
+            - /url: /templates
+        - generic [ref=e15]:
+          - generic [ref=e16]:
+            - img [ref=e17]
+            - heading "Device Mockups" [level=3] [ref=e20]
+            - paragraph [ref=e21]: iPhone 16 Pro Max, Pixel 8, iPad Pro, and more. All latest devices included.
+          - generic [ref=e22]:
+            - img [ref=e23]
+            - heading "AI-Powered" [level=3] [ref=e26]
+            - paragraph [ref=e27]: Generate compelling headlines, backgrounds, and translate to 80+ languages with AI.
+          - generic [ref=e28]:
+            - img [ref=e29]
+            - heading "Export Ready" [level=3] [ref=e31]
+            - paragraph [ref=e32]: One click to export in all required App Store and Google Play dimensions.
+  - region "Notifications alt+T"

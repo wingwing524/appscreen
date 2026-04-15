@@ -5,6 +5,7 @@ import { projects } from "@/db/schema";
 import { eq, and } from "drizzle-orm";
 import { updateProjectSchema } from "@/lib/validations/project";
 import { headers } from "next/headers";
+import { migrateSlides } from "@/lib/editor/migration";
 
 type Params = { projectId: string };
 
@@ -32,6 +33,19 @@ export async function GET(
 
   if (!project) {
     return NextResponse.json({ error: "Project not found" }, { status: 404 });
+  }
+
+  // Migrate old layer types (title/subtitle/screenshot → text/image) if needed
+  if (project.slides && Array.isArray(project.slides)) {
+    const migrated = migrateSlides(project.slides as unknown[]);
+    const needsMigration = JSON.stringify(migrated) !== JSON.stringify(project.slides);
+    if (needsMigration) {
+      await db
+        .update(projects)
+        .set({ slides: migrated, updatedAt: new Date() })
+        .where(eq(projects.id, projectId));
+      return NextResponse.json({ ...project, slides: migrated });
+    }
   }
 
   return NextResponse.json(project);

@@ -4,7 +4,8 @@ import { useEffect, useState, useCallback } from "react";
 import { ProjectCard } from "@/components/projects/project-card";
 import { NewProjectDialog } from "@/components/projects/new-project-dialog";
 import { Skeleton } from "@/components/ui/skeleton";
-import { LayoutGrid } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { LayoutGrid, Search } from "lucide-react";
 
 interface Project {
   id: string;
@@ -17,6 +18,7 @@ interface Project {
 export default function ProjectsPage() {
   const [projects, setProjects] = useState<Project[]>([]);
   const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState("");
 
   const fetchProjects = useCallback(async () => {
     try {
@@ -34,6 +36,12 @@ export default function ProjectsPage() {
     fetchProjects();
   }, [fetchProjects]);
 
+  const filtered = search.trim()
+    ? projects.filter((p) =>
+        p.name.toLowerCase().includes(search.toLowerCase())
+      )
+    : projects;
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -45,6 +53,19 @@ export default function ProjectsPage() {
         </div>
         <NewProjectDialog onCreated={fetchProjects} />
       </div>
+
+      {/* Search bar */}
+      {projects.length > 0 && (
+        <div className="relative max-w-sm">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            placeholder="Search projects..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="pl-9"
+          />
+        </div>
+      )}
 
       {loading ? (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -65,9 +86,16 @@ export default function ProjectsPage() {
           </p>
           <NewProjectDialog onCreated={fetchProjects} />
         </div>
+      ) : filtered.length === 0 ? (
+        <div className="flex flex-col items-center justify-center py-12 text-center">
+          <Search className="mb-3 h-8 w-8 text-muted-foreground/40" />
+          <p className="text-sm text-muted-foreground">
+            No projects matching &ldquo;{search}&rdquo;
+          </p>
+        </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {projects.map((project) => (
+          {filtered.map((project) => (
             <ProjectCard
               key={project.id}
               project={project}

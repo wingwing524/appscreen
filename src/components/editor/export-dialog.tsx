@@ -138,30 +138,42 @@ export function ExportDialog() {
         </DialogHeader>
 
         <div className="space-y-4 py-2">
-          <div className="flex items-center gap-4">
-            <Label className="text-sm">Format:</Label>
-            <div className="flex gap-2">
-              <button
-                onClick={() => setFormat("png")}
-                className={`rounded-md border px-3 py-1 text-xs font-medium ${
-                  format === "png"
-                    ? "bg-muted border-foreground/20"
-                    : "hover:bg-muted/50"
-                }`}
-              >
-                PNG
-              </button>
-              <button
-                onClick={() => setFormat("jpeg")}
-                className={`rounded-md border px-3 py-1 text-xs font-medium ${
-                  format === "jpeg"
-                    ? "bg-muted border-foreground/20"
-                    : "hover:bg-muted/50"
-                }`}
-              >
-                JPEG
-              </button>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <Label className="text-sm">Format:</Label>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => setFormat("png")}
+                  className={`rounded-md border px-3 py-1 text-xs font-medium ${
+                    format === "png"
+                      ? "bg-muted border-foreground/20"
+                      : "hover:bg-muted/50"
+                  }`}
+                >
+                  PNG
+                </button>
+                <button
+                  onClick={() => setFormat("jpeg")}
+                  className={`rounded-md border px-3 py-1 text-xs font-medium ${
+                    format === "jpeg"
+                      ? "bg-muted border-foreground/20"
+                      : "hover:bg-muted/50"
+                  }`}
+                >
+                  JPEG
+                </button>
+              </div>
             </div>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                const required = presets.filter((p) => p.required).map((p) => p.slug);
+                setSelectedPresets(new Set(required));
+              }}
+            >
+              Select all required
+            </Button>
           </div>
 
           {platform !== "android" && (

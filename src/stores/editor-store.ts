@@ -9,6 +9,7 @@ import type {
 } from "@/lib/editor/types";
 import { LAYER_DEFAULTS } from "@/lib/editor/types";
 import { registry } from "@/lib/editor/registry";
+import { setCanvasLoading } from "@/hooks/use-canvas";
 
 // Ensure all layer types and renderers are registered
 import "@/lib/editor/layers";
@@ -71,25 +72,29 @@ interface EditorState {
   setSlides: (slides: SlideState[]) => void;
 
   // ==========================================
-  // Layer operations (NEW)
+  // Layer operations
   // ==========================================
   activeLayerId: string | null;
   setActiveLayer: (layerId: string | null) => void;
 
   addLayer: (type: LayerType, configOverrides?: Partial<LayerConfigMap[LayerType]>) => string;
   removeLayer: (layerId: string) => void;
+  duplicateLayer: (layerId: string) => string | null;
   updateLayerConfig: <T extends LayerType>(
     layerId: string,
     changes: Partial<LayerConfigMap[T]>
   ) => void;
   reorderLayer: (layerId: string, newOrder: number) => void;
+  moveLayerUp: (layerId: string) => void;
+  moveLayerDown: (layerId: string) => void;
   toggleLayerVisibility: (layerId: string) => void;
   toggleLayerLock: (layerId: string) => void;
   getActiveSlide: () => SlideState | undefined;
   getLayer: (layerId: string) => AnyLayer | undefined;
 
-  // Layout presets (NEW)
-  applyPreset: (presetId: string) => void;
+  // Layout presets
+  activePresetId: string | null;
+  applyPreset: (presetId: string) => Promise<void>;
 
   // ==========================================
   // Legacy selection (kept for Fabric.js interaction)
@@ -122,6 +127,11 @@ function createEmptySlide(): SlideState {
     layers: [],
     canvasJSON: {},
   };
+}
+
+// Expose store on window for debugging (dev only)
+if (typeof window !== "undefined") {
+  (window as unknown as Record<string, unknown>).__editorStore = null;
 }
 
 export const useEditorStore = create<EditorState>()(
@@ -186,13 +196,23 @@ export const useEditorStore = create<EditorState>()(
         const defaultConfig = LAYER_DEFAULTS[type];
         const config = { ...defaultConfig, ...configOverrides };
 
+        // Auto-name for types that allow multiples (e.g., "Image", "Image 2")
+        let name = panelReg?.defaultName || type;
+        const slide = get().getActiveSlide();
+        if (slide) {
+          const existingCount = slide.layers.filter((l) => l.type === type).length;
+          if (existingCount > 0) {
+            name = `${name} ${existingCount + 1}`;
+          }
+        }
+
         const newLayer: AnyLayer = {
           id,
           type,
-          name: panelReg?.defaultName || type,
+          name,
           visible: true,
           locked: false,
-          order: get().getActiveSlide()?.layers.length || 0,
+          order: slide?.layers.length || 0,
           config,
         } as AnyLayer;
 
@@ -243,6 +263,47 @@ export const useEditorStore = create<EditorState>()(
         });
       },
 
+      duplicateLayer: (layerId) => {
+        const layer = get().getLayer(layerId);
+        if (!layer) return null;
+
+        const id = generateId();
+        const slide = get().getActiveSlide();
+        const currentIndex = slide?.layers.findIndex((l) => l.id === layerId) ?? -1;
+
+        const newLayer: AnyLayer = {
+          ...structuredClone(layer),
+          id,
+          name: `${layer.name} copy`,
+          order: (layer.order ?? 0) + 1,
+        } as AnyLayer;
+
+        set((state) => {
+          const newSlides = [...state.slides];
+          const slideIdx = state.activeSlideIndex;
+          const slideData = { ...newSlides[slideIdx] };
+          const layers = [...slideData.layers];
+
+          // Insert after the source layer
+          layers.splice(currentIndex + 1, 0, newLayer);
+
+          // Re-number orders
+          slideData.layers = layers.map((l, i) => ({ ...l, order: i }));
+          newSlides[slideIdx] = slideData;
+          return { slides: newSlides, activeLayerId: id, isDirty: true };
+        });
+
+        // Trigger renderer
+        const renderer = registry.getRenderer(layer.type);
+        const canvas = get().canvas;
+        if (renderer && canvas) {
+          renderer.create(canvas, newLayer as never);
+          canvas.requestRenderAll();
+        }
+
+        return id;
+      },
+
       updateLayerConfig: (layerId, changes) => {
         const layer = get().getLayer(layerId);
         if (!layer) return;
@@ -267,17 +328,17 @@ export const useEditorStore = create<EditorState>()(
         if (renderer && canvas && updatedLayer) {
           renderer.update(canvas, updatedLayer as never, changes as never);
 
-          // If device config changed, re-render screenshot layer (its clip bounds depend on device)
+          // If device config changed, re-render all image layers (their clip bounds depend on device)
           if (layer.type === "device") {
             const slide = get().slides[get().activeSlideIndex];
-            const screenshotLayer = slide?.layers.find(
-              (l) => l.type === "screenshot" && l.visible
-            );
-            if (screenshotLayer) {
-              const ssRenderer = registry.getRenderer("screenshot");
-              if (ssRenderer) {
-                ssRenderer.remove(canvas, screenshotLayer.id);
-                ssRenderer.create(canvas, screenshotLayer as never);
+            const imageLayers = slide?.layers.filter(
+              (l) => l.type === "image" && l.visible
+            ) || [];
+            const imgRenderer = registry.getRenderer("image");
+            if (imgRenderer) {
+              for (const imgLayer of imageLayers) {
+                imgRenderer.remove(canvas, imgLayer.id);
+                imgRenderer.create(canvas, imgLayer as never);
               }
             }
           }
@@ -306,19 +367,51 @@ export const useEditorStore = create<EditorState>()(
         });
       },
 
+      moveLayerUp: (layerId) => {
+        const slide = get().getActiveSlide();
+        if (!slide) return;
+        const currentIdx = slide.layers.findIndex((l) => l.id === layerId);
+        if (currentIdx <= 0) return;
+        get().reorderLayer(layerId, currentIdx - 1);
+      },
+
+      moveLayerDown: (layerId) => {
+        const slide = get().getActiveSlide();
+        if (!slide) return;
+        const currentIdx = slide.layers.findIndex((l) => l.id === layerId);
+        if (currentIdx === -1 || currentIdx >= slide.layers.length - 1) return;
+        get().reorderLayer(layerId, currentIdx + 1);
+      },
+
       toggleLayerVisibility: (layerId) => {
+        const layer = get().getLayer(layerId);
+        if (!layer) return;
+
+        const newVisible = !layer.visible;
+
         set((state) => {
           const newSlides = [...state.slides];
           const slideIdx = state.activeSlideIndex;
           const slide = { ...newSlides[slideIdx] };
           slide.layers = slide.layers.map((l) =>
-            l.id === layerId ? { ...l, visible: !l.visible } : l
+            l.id === layerId ? { ...l, visible: newVisible } : l
           );
           newSlides[slideIdx] = slide;
           return { slides: newSlides, isDirty: true };
         });
 
-        // TODO: toggle Fabric.js object visibility via renderer
+        // Toggle Fabric.js object visibility on canvas
+        const canvas = get().canvas;
+        if (canvas) {
+          const objects = canvas.getObjects().filter(
+            (obj) =>
+              (obj as unknown as Record<string, string>).__layer_id__ === layerId
+          );
+          for (const obj of objects) {
+            obj.visible = newVisible;
+          }
+          canvas.requestRenderAll();
+        }
       },
 
       toggleLayerLock: (layerId) => {
@@ -338,7 +431,9 @@ export const useEditorStore = create<EditorState>()(
       // Layout presets
       // ==========================================
 
-      applyPreset: (presetId) => {
+      activePresetId: null,
+
+      applyPreset: async (presetId) => {
         const preset = registry.getPreset(presetId);
         if (!preset) return;
 
@@ -364,22 +459,25 @@ export const useEditorStore = create<EditorState>()(
             layers: newLayers,
             canvasJSON: {},
           };
-          return { slides: newSlides, isDirty: true };
+          return { slides: newSlides, activePresetId: presetId, isDirty: true };
         });
 
-        // Render layers in z-order: background (bottom) → device → screenshot → subtitle → title (top)
+        // Render layers in visual z-order: background (bottom) → image → device → text (top)
+        // Suppress snapshot callbacks during bulk rendering
         if (canvas) {
-          const renderOrder: LayerType[] = ["background", "device", "screenshot", "subtitle", "title"];
+          setCanvasLoading(true);
+          const renderOrder: LayerType[] = ["background", "image", "device", "text"];
           const sortedLayers = [...newLayers].sort(
             (a, b) => renderOrder.indexOf(a.type) - renderOrder.indexOf(b.type)
           );
           for (const layer of sortedLayers) {
             const renderer = registry.getRenderer(layer.type);
             if (renderer) {
-              renderer.create(canvas, layer as never);
+              await renderer.create(canvas, layer as never);
             }
           }
           canvas.requestRenderAll();
+          setCanvasLoading(false);
         }
       },
 
@@ -415,3 +513,8 @@ export const useEditorStore = create<EditorState>()(
     }
   )
 );
+
+// Expose store reference for dev tools
+if (typeof window !== "undefined") {
+  (window as unknown as Record<string, unknown>).__editorStore = useEditorStore;
+}

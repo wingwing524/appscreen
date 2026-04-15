@@ -1,0 +1,303 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e16]:
+      - generic [ref=e17]:
+        - link [ref=e18] [cursor=pointer]:
+          - /url: /projects
+          - button [ref=e19]:
+            - img
+        - generic [ref=e20]: Test Project
+      - generic [ref=e21]:
+        - button [ref=e22]:
+          - img
+        - button [ref=e23]:
+          - img
+        - button [ref=e25]:
+          - img
+        - group [ref=e27]:
+          - generic [ref=e28]:
+            - slider [ref=e32]: "100"
+            - slider [ref=e34]: "100"
+        - generic [ref=e35]: 100%
+        - button [ref=e36]:
+          - img
+      - generic [ref=e37]:
+        - button "Export" [ref=e38]:
+          - img
+          - text: Export
+        - generic [ref=e40]: Saved
+    - generic [ref=e41]:
+      - generic [ref=e43]:
+        - tablist [ref=e44]:
+          - tab "Layouts" [selected] [ref=e45]:
+            - img
+            - text: Layouts
+          - tab "Layers" [ref=e46]:
+            - img
+            - text: Layers
+        - tabpanel "Layouts" [ref=e47]:
+          - generic [ref=e49]:
+            - paragraph [ref=e50]: Choose a layout to get started quickly
+            - generic [ref=e51]:
+              - paragraph [ref=e52]: Simple
+              - generic [ref=e53]:
+                - button "background text device image Title + Device" [ref=e54]:
+                  - generic [ref=e56]:
+                    - generic [ref=e57]:
+                      - img [ref=e58]
+                      - generic [ref=e62]: background
+                    - generic [ref=e63]:
+                      - img [ref=e64]
+                      - generic [ref=e66]: text
+                    - generic [ref=e67]:
+                      - img [ref=e68]
+                      - generic [ref=e70]: device
+                    - generic [ref=e71]:
+                      - img [ref=e72]
+                      - generic [ref=e76]: image
+                  - generic [ref=e77]: Title + Device
+                - button "background text device image Title + Subtitle + Device" [ref=e78]:
+                  - generic [ref=e80]:
+                    - generic [ref=e81]:
+                      - img [ref=e82]
+                      - generic [ref=e86]: background
+                    - generic [ref=e87]:
+                      - img [ref=e88]
+                      - generic [ref=e90]: text
+                    - generic [ref=e91]:
+                      - img [ref=e92]
+                      - generic [ref=e94]: device
+                    - generic [ref=e95]:
+                      - img [ref=e96]
+                      - generic [ref=e100]: image
+                  - generic [ref=e101]: Title + Subtitle + Device
+                - button "background text device image Dark Elegant" [ref=e102]:
+                  - generic [ref=e104]:
+                    - generic [ref=e105]:
+                      - img [ref=e106]
+                      - generic [ref=e110]: background
+                    - generic [ref=e111]:
+                      - img [ref=e112]
+                      - generic [ref=e114]: text
+                    - generic [ref=e115]:
+                      - img [ref=e116]
+                      - generic [ref=e118]: device
+                    - generic [ref=e119]:
+                      - img [ref=e120]
+                      - generic [ref=e124]: image
+                  - generic [ref=e125]: Dark Elegant
+            - generic [ref=e126]:
+              - paragraph [ref=e127]: Marketing
+              - generic [ref=e128]:
+                - button "background text device image Marketing Hero" [ref=e129]:
+                  - generic [ref=e131]:
+                    - generic [ref=e132]:
+                      - img [ref=e133]
+                      - generic [ref=e137]: background
+                    - generic [ref=e138]:
+                      - img [ref=e139]
+                      - generic [ref=e141]: text
+                    - generic [ref=e142]:
+                      - img [ref=e143]
+                      - generic [ref=e145]: device
+                    - generic [ref=e146]:
+                      - img [ref=e147]
+                      - generic [ref=e151]: image
+                  - generic [ref=e152]: Marketing Hero
+                - button "background text device image Warm Gradient" [ref=e153]:
+                  - generic [ref=e155]:
+                    - generic [ref=e156]:
+                      - img [ref=e157]
+                      - generic [ref=e161]: background
+                    - generic [ref=e162]:
+                      - img [ref=e163]
+                      - generic [ref=e165]: text
+                    - generic [ref=e166]:
+                      - img [ref=e167]
+                      - generic [ref=e169]: device
+                    - generic [ref=e170]:
+                      - img [ref=e171]
+                      - generic [ref=e175]: image
+                  - generic [ref=e176]: Warm Gradient
+            - generic [ref=e177]:
+              - paragraph [ref=e178]: Minimal
+              - generic [ref=e179]:
+                - button "background text device image Bright Minimal" [ref=e180]:
+                  - generic [ref=e182]:
+                    - generic [ref=e183]:
+                      - img [ref=e184]
+                      - generic [ref=e188]: background
+                    - generic [ref=e189]:
+                      - img [ref=e190]
+                      - generic [ref=e192]: text
+                    - generic [ref=e193]:
+                      - img [ref=e194]
+                      - generic [ref=e196]: device
+                    - generic [ref=e197]:
+                      - img [ref=e198]
+                      - generic [ref=e202]: image
+                  - generic [ref=e203]: Bright Minimal
+                - button "background image Full Bleed Screenshot" [ref=e204]:
+                  - generic [ref=e206]:
+                    - generic [ref=e207]:
+                      - img [ref=e208]
+                      - generic [ref=e212]: background
+                    - generic [ref=e213]:
+                      - img [ref=e214]
+                      - generic [ref=e218]: image
+                  - generic [ref=e219]: Full Bleed Screenshot
+                - button "background text Title Only" [ref=e220]:
+                  - generic [ref=e222]:
+                    - generic [ref=e223]:
+                      - img [ref=e224]
+                      - generic [ref=e228]: background
+                    - generic [ref=e229]:
+                      - img [ref=e230]
+                      - generic [ref=e232]: text
+                  - generic [ref=e233]: Title Only
+      - generic [ref=e240]:
+        - button "1" [ref=e241]
+        - button [ref=e242]:
+          - img
+        - generic [ref=e243]: 1 / 1
+      - generic [ref=e244]:
+        - generic [ref=e245]:
+          - paragraph [ref=e246]: Layers
+          - button [ref=e248]:
+            - img
+        - generic [ref=e250]:
+          - generic [ref=e252] [cursor=pointer]:
+            - img [ref=e253]
+            - generic [ref=e257]: Layout
+            - generic [ref=e258]: Title + Device
+            - img [ref=e259]
+          - generic [ref=e261]:
+            - generic [ref=e269] [cursor=pointer]:
+              - img [ref=e413]
+              - img [ref=e272]
+              - generic [ref=e276]: Background
+              - generic [ref=e277]:
+                - button "Move up" [disabled] [ref=e278]:
+                  - img [ref=e279]
+                - button "Move down" [ref=e281]:
+                  - img [ref=e282]
+                - button "Duplicate layer" [ref=e284]:
+                  - img [ref=e285]
+                - button "Hide" [ref=e288]:
+                  - img [ref=e289]
+                - button "Remove layer" [ref=e292]:
+                  - img [ref=e293]
+            - generic [ref=e296]:
+              - generic [ref=e297] [cursor=pointer]:
+                - img [ref=e415]
+                - img [ref=e300]
+                - generic [ref=e302]: Title & Subtitle
+                - generic [ref=e303]:
+                  - button "Move up" [ref=e304]:
+                    - img [ref=e305]
+                  - button "Move down" [ref=e307]:
+                    - img [ref=e308]
+                  - button "Duplicate layer" [ref=e310]:
+                    - img [ref=e311]
+                  - button "Hide" [ref=e314]:
+                    - img [ref=e315]
+                  - button "Remove layer" [ref=e318]:
+                    - img [ref=e319]
+              - generic [ref=e418]:
+                - generic [ref=e419]:
+                  - generic [ref=e420]: Title Text
+                  - textbox [ref=e421]: Your App Name
+                - generic [ref=e422]:
+                  - button [ref=e423]:
+                    - img [ref=e424]
+                  - button [ref=e426]:
+                    - img [ref=e427]
+                  - button [ref=e429]:
+                    - img [ref=e430]
+                  - textbox [ref=e433] [cursor=pointer]: "#ffffff"
+                - generic [ref=e434]:
+                  - generic [ref=e435]: Font Family
+                  - combobox [ref=e436]:
+                    - option "Inter"
+                    - option "Poppins" [selected]
+                    - option "Montserrat"
+                    - option "Raleway"
+                    - option "DM Sans"
+                    - option "Space Grotesk"
+                    - option "Plus Jakarta Sans"
+                    - option "Nunito"
+                    - option "Outfit"
+                    - option "Figtree"
+                    - option "Sora"
+                    - option "Manrope"
+                    - option "Playfair Display"
+                    - option "Lora"
+                    - option "Merriweather"
+                    - option "Crimson Text"
+                    - option "Source Serif 4"
+                    - option "JetBrains Mono"
+                    - option "Fira Code"
+                    - option "IBM Plex Mono"
+                - generic [ref=e437]:
+                  - generic [ref=e438]:
+                    - generic [ref=e439]: Size
+                    - spinbutton [ref=e440]: "44"
+                  - generic [ref=e441]:
+                    - generic [ref=e442]: Weight
+                    - combobox [ref=e443]:
+                      - option "Light"
+                      - option "Normal"
+                      - option "Medium"
+                      - option "Semibold"
+                      - option "Bold" [selected]
+                      - option "Extra Bold"
+                      - option "Black"
+                - generic [ref=e444]:
+                  - generic [ref=e445]: Alignment
+                  - generic [ref=e446]:
+                    - button "left" [ref=e447]
+                    - button "center" [ref=e448]
+                    - button "right" [ref=e449]
+                - generic [ref=e450]:
+                  - generic [ref=e451]: Floating Position
+                  - generic [ref=e452]:
+                    - button "top" [ref=e453]
+                    - button "middle" [ref=e454]
+                    - button "bottom" [ref=e455]
+                - generic [ref=e456]:
+                  - generic [ref=e457]: Include Subtitle
+                  - button [ref=e458]
+            - generic [ref=e323] [cursor=pointer]:
+              - img [ref=e324]
+              - img [ref=e326]
+              - generic [ref=e328]: Device Frame
+              - generic [ref=e329]:
+                - button "Move up" [ref=e330]:
+                  - img [ref=e331]
+                - button "Move down" [ref=e333]:
+                  - img [ref=e334]
+                - button "Duplicate layer" [ref=e336]:
+                  - img [ref=e337]
+                - button "Hide" [ref=e340]:
+                  - img [ref=e341]
+                - button "Remove layer" [ref=e344]:
+                  - img [ref=e345]
+            - generic [ref=e349] [cursor=pointer]:
+              - img [ref=e350]
+              - img [ref=e352]
+              - generic [ref=e356]: Image
+              - generic [ref=e357]:
+                - button "Move up" [ref=e358]:
+                  - img [ref=e359]
+                - button "Move down" [disabled] [ref=e361]:
+                  - img [ref=e362]
+                - button "Duplicate layer" [ref=e364]:
+                  - img [ref=e365]
+                - button "Hide" [ref=e368]:
+                  - img [ref=e369]
+                - button "Remove layer" [ref=e372]:
+                  - img [ref=e373]
+  - region "Notifications alt+T"
+  - button "Open Next.js Dev Tools" [ref=e11] [cursor=pointer]:
+    - img [ref=e12]
+  - alert [ref=e15]

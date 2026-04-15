@@ -13,10 +13,20 @@ export const CANVAS_HEIGHT = 960;
 
 export type LayerType =
   | "background"
-  | "title"
-  | "subtitle"
-  | "screenshot"
+  | "text"
+  | "image"
   | "device";
+
+// ==========================================
+// Layer Multiplicity — which types allow multiple instances per slide
+// ==========================================
+
+export const LAYER_MULTIPLICITY: Record<LayerType, "single" | "multiple"> = {
+  background: "single",
+  text: "single",
+  image: "multiple",
+  device: "single",
+};
 
 // ==========================================
 // Per-Layer Configs
@@ -33,7 +43,7 @@ export interface BackgroundConfig {
   panoramic: boolean;
 }
 
-export interface TitleConfig {
+export interface TextConfig {
   text: string;
   fontFamily: string;
   fontSize: number;
@@ -43,21 +53,22 @@ export interface TitleConfig {
   color: string;
   textAlign: "left" | "center" | "right";
   position: "top" | "middle" | "bottom";
+  includeSubtitle: boolean;
+  subtitleText: string;
+  subtitleFontFamily: string;
+  subtitleFontSize: number;
+  subtitleFontWeight: string;
+  subtitleColor: string;
+  subtitleTextAlign: "left" | "center" | "right";
+  titleRatio: number;           // 50-100, % of allocated space for title
+  titleSubtitlePadding: number; // px gap between title and subtitle
 }
 
-export interface SubtitleConfig {
-  text: string;
-  fontFamily: string;
-  fontSize: number;
-  fontWeight: string;
-  color: string;
-  textAlign: "left" | "center" | "right";
-}
-
-export interface ScreenshotConfig {
+export interface ImageConfig {
   imageUrl: string;
   fit: "contain" | "cover" | "stretch";
   verticalPosition: "top" | "center" | "bottom";
+  clipToDevice: boolean; // true = clip inside device screen, false = render on full canvas
 }
 
 export interface DeviceConfig {
@@ -74,17 +85,15 @@ export interface DeviceConfig {
 // Config union
 export type LayerConfig =
   | BackgroundConfig
-  | TitleConfig
-  | SubtitleConfig
-  | ScreenshotConfig
+  | TextConfig
+  | ImageConfig
   | DeviceConfig;
 
 // Config map by type
 export interface LayerConfigMap {
   background: BackgroundConfig;
-  title: TitleConfig;
-  subtitle: SubtitleConfig;
-  screenshot: ScreenshotConfig;
+  text: TextConfig;
+  image: ImageConfig;
   device: DeviceConfig;
 }
 
@@ -118,7 +127,7 @@ export interface LayoutPreset {
   name: string;
   description: string;
   thumbnail: string;
-  category: "simple" | "multi-device" | "marketing" | "minimal";
+  category: "simple" | "multi-device" | "marketing" | "minimal" | "fitness" | "finance" | "social" | "food" | "productivity" | "games" | "education";
   layers: Omit<AnyLayer, "id">[];
   canvasWidth: number;
   canvasHeight: number;
@@ -140,7 +149,7 @@ export interface SlideState {
 
 export interface LayerRenderer<T extends LayerType = LayerType> {
   type: T;
-  create(canvas: FabricCanvas, layer: Layer<T>): void;
+  create(canvas: FabricCanvas, layer: Layer<T>): void | Promise<void>;
   update(canvas: FabricCanvas, layer: Layer<T>, changes: Partial<LayerConfigMap[T]>): void;
   remove(canvas: FabricCanvas, layerId: string): void;
 }
@@ -172,7 +181,7 @@ export const LAYER_DEFAULTS: { [K in LayerType]: LayerConfigMap[K] } = {
     imagePosition: "center",
     panoramic: false,
   },
-  title: {
+  text: {
     text: "Your Headline",
     fontFamily: "Poppins, sans-serif",
     fontSize: 36,
@@ -182,19 +191,21 @@ export const LAYER_DEFAULTS: { [K in LayerType]: LayerConfigMap[K] } = {
     color: "#ffffff",
     textAlign: "center",
     position: "top",
+    includeSubtitle: false,
+    subtitleText: "Describe your app feature here",
+    subtitleFontFamily: "Inter, sans-serif",
+    subtitleFontSize: 20,
+    subtitleFontWeight: "normal",
+    subtitleColor: "#ffffffcc",
+    subtitleTextAlign: "center",
+    titleRatio: 75,
+    titleSubtitlePadding: 8,
   },
-  subtitle: {
-    text: "Describe your app feature here",
-    fontFamily: "Inter, sans-serif",
-    fontSize: 20,
-    fontWeight: "normal",
-    color: "#ffffffcc",
-    textAlign: "center",
-  },
-  screenshot: {
+  image: {
     imageUrl: "",
     fit: "contain",
     verticalPosition: "center",
+    clipToDevice: true,
   },
   device: {
     deviceSlug: "iphone-16-pro-max",

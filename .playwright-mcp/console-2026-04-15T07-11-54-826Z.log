@@ -1,0 +1,165 @@
+[     497ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[     569ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[     756ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[     899ms] [LOG] [Fast Refresh] done in 257ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  746554ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[  746576ms] [LOG] [Fast Refresh] done in 124ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1067157ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1067942ms] [ERROR] ./appscreen/src/components/editor/sidebar-right.tsx:266:20
+Expected '</', got 'jsx text'
+  264 |           )}
+  265 |         </div>
+> 266 |       </ScrollArea>
+      |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 267 |     </div>
+      | ^^^^
+  268 |   );
+  269 | }
+  270 |
+
+Parsing ecmascript source code failed
+
+Import traces:
+  Client Component Browser:
+    ./appscreen/src/components/editor/sidebar-right.tsx [Client Component Browser]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Client Component Browser]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./appscreen/src/components/editor/sidebar-right.tsx [Client Component SSR]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Client Component SSR]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:3272
+[ 1068113ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1068837ms] [ERROR] ./appscreen/src/components/editor/sidebar-right.tsx:266:20
+Expected '</', got 'jsx text'
+  264 |           )}
+  265 |         </div>
+> 266 |       </ScrollArea>
+      |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 267 |     </div>
+      | ^^^^
+  268 |   );
+  269 | }
+  270 |
+
+Parsing ecmascript source code failed
+
+Import traces:
+  Client Component Browser:
+    ./appscreen/src/components/editor/sidebar-right.tsx [Client Component Browser]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Client Component Browser]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./appscreen/src/components/editor/sidebar-right.tsx [Client Component SSR]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Client Component SSR]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:3272
+[ 1068840ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/editor/da44ee16-93c6-47ad-80db-30ab21a097cb?_rsc=cc8q5:0
+[ 1068900ms] [ERROR] Failed to load resource: the server responded with a status of 500 (Internal Server Error) @ http://localhost:3000/editor/da44ee16-93c6-47ad-80db-30ab21a097cb:0
+[ 1069083ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/10h5_react-dom_10~.sp0._.js:15305
+[ 1069198ms] Error: ./appscreen/src/components/editor/sidebar-right.tsx:266:20
+Expected '</', got 'jsx text'
+  264 |           )}
+  265 |         </div>
+> 266 |       </ScrollArea>
+      |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 267 |     </div>
+      | ^^^^
+  268 |   );
+  269 | }
+  270 |
+
+Parsing ecmascript source code failed
+
+Import traces:
+  Client Component Browser:
+    ./appscreen/src/components/editor/sidebar-right.tsx [Client Component Browser]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Client Component Browser]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./appscreen/src/components/editor/sidebar-right.tsx [Client Component SSR]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Client Component SSR]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Server Component]
+
+
+    at <unknown> (Error: ./appscreen/src/components/editor/sidebar-right.tsx:266:20)
+    at Object.getCompilationErrors (file://C:\Users\howin\Desktop\github\appscreen\node_modules\next\dist\server\dev\hot-reloader-turbopack.js:1186:59)
+    at DevBundlerService.getCompilationError (file://C:\Users\howin\Desktop\github\appscreen\node_modules\next\dist\server\lib\dev-bundler-service.js:44:55)
+    at DevServer.getCompilationError (file://C:\Users\howin\Desktop\github\appscreen\node_modules\next\dist\server\dev\next-dev-server.js:719:42)
+    at DevServer.findPageComponents (file://C:\Users\howin\Desktop\github\appscreen\node_modules\next\dist\server\dev\next-dev-server.js:689:43)
+    at async DevServer.renderErrorToResponseImpl (file://C:\Users\howin\Desktop\github\appscreen\node_modules\next\dist\server\base-server.js:1745:26)
+[ 1069198ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0cb66dp._.js:1226
+[ 1069206ms] [ERROR] ./appscreen/src/components/editor/sidebar-right.tsx:266:20
+Expected '</', got 'jsx text'
+  264 |           )}
+  265 |         </div>
+> 266 |       </ScrollArea>
+      |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 267 |     </div>
+      | ^^^^
+  268 |   );
+  269 | }
+  270 |
+
+Parsing ecmascript source code failed
+
+Import traces:
+  Client Component Browser:
+    ./appscreen/src/components/editor/sidebar-right.tsx [Client Component Browser]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Client Component Browser]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./appscreen/src/components/editor/sidebar-right.tsx [Client Component SSR]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Client Component SSR]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0cb66dp._.js:1945
+[ 1069350ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0cb66dp._.js:1226
+[ 1069353ms] [ERROR] ./appscreen/src/components/editor/sidebar-right.tsx:266:20
+Expected '</', got 'jsx text'
+  264 |           )}
+  265 |         </div>
+> 266 |       </ScrollArea>
+      |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 267 |     </div>
+      | ^^^^
+  268 |   );
+  269 | }
+  270 |
+
+Parsing ecmascript source code failed
+
+Import traces:
+  Client Component Browser:
+    ./appscreen/src/components/editor/sidebar-right.tsx [Client Component Browser]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Client Component Browser]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Server Component]
+
+  Client Component SSR:
+    ./appscreen/src/components/editor/sidebar-right.tsx [Client Component SSR]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Client Component SSR]
+    ./appscreen/src/app/editor/[projectId]/page.tsx [Server Component] @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0cb66dp._.js:1945
+[ 1095636ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0cb66dp._.js:1226
+[ 1095690ms] [LOG] [Fast Refresh] done in 157ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0cb66dp._.js:1226
+[ 1095838ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0cb66dp._.js:1226
+[ 1096094ms] [LOG] [Fast Refresh] done in 369ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0cb66dp._.js:1226
+[ 1096191ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1096229ms] [LOG] [HMR] connected @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1096432ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1096535ms] [LOG] [Fast Refresh] done in 208ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1129745ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1129833ms] [LOG] [Fast Refresh] done in 160ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1129951ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1130009ms] [LOG] [Fast Refresh] done in 166ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1177465ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1177620ms] [LOG] [Fast Refresh] done in 178ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1252820ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1253079ms] [LOG] [Fast Refresh] done in 347ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1253209ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1253623ms] [LOG] [Fast Refresh] done in 518ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1253796ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1253869ms] [LOG] [Fast Refresh] done in 180ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1350613ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1350643ms] [LOG] [Fast Refresh] done in 132ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1350768ms] [LOG] [Fast Refresh] rebuilding @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431
+[ 1351014ms] [LOG] [Fast Refresh] done in 355ms @ http://localhost:3000/_next/static/chunks/10h5_next_dist_0gj0i2_._.js:2431

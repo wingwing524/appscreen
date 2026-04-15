@@ -11,13 +11,16 @@ import { EditorCanvas } from "@/components/editor/canvas";
 import { SidebarLeft } from "@/components/editor/sidebar-left";
 import { SidebarRight } from "@/components/editor/sidebar-right";
 import { SlideNavigator } from "@/components/editor/slide-navigator";
-import { Loader2 } from "lucide-react";
+import { Loader2, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen } from "lucide-react";
+import { Onboarding } from "@/components/editor/onboarding";
 
 export default function EditorPage() {
   const params = useParams<{ projectId: string }>();
   const projectId = params.projectId;
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [leftOpen, setLeftOpen] = useState(true);
+  const [rightOpen, setRightOpen] = useState(true);
 
   const setProjectMeta = useEditorStore((s) => s.setProjectMeta);
   const setSlides = useEditorStore((s) => s.setSlides);
@@ -87,6 +90,21 @@ export default function EditorPage() {
     }
   }, [canvas, loading]);
 
+  // Auto-collapse sidebars on narrow screens
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 1100) {
+        setLeftOpen(false);
+      }
+      if (window.innerWidth < 900) {
+        setRightOpen(false);
+      }
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   if (loading) {
     return (
       <div className="flex h-full items-center justify-center">
@@ -107,13 +125,58 @@ export default function EditorPage() {
     <div className="flex h-full flex-col">
       <Toolbar />
       <div className="flex flex-1 overflow-hidden">
-        <SidebarLeft />
-        <div className="flex flex-1 flex-col">
+        {/* Left sidebar toggle */}
+        {!leftOpen && (
+          <button
+            onClick={() => setLeftOpen(true)}
+            className="flex items-center justify-center border-r bg-card px-1.5 hover:bg-muted/50 transition-colors"
+            title="Show left panel"
+          >
+            <PanelLeftOpen className="h-4 w-4 text-muted-foreground" />
+          </button>
+        )}
+        {leftOpen && (
+          <div className="relative flex">
+            <SidebarLeft />
+            <button
+              onClick={() => setLeftOpen(false)}
+              className="absolute right-1 top-1 z-10 rounded p-0.5 hover:bg-muted"
+              title="Hide left panel"
+            >
+              <PanelLeftClose className="h-3.5 w-3.5 text-muted-foreground" />
+            </button>
+          </div>
+        )}
+
+        <div className="flex min-w-0 flex-1 flex-col">
           <EditorCanvas />
           <SlideNavigator />
         </div>
-        <SidebarRight />
+
+        {/* Right sidebar toggle */}
+        {!rightOpen && (
+          <button
+            onClick={() => setRightOpen(true)}
+            className="flex items-center justify-center border-l bg-card px-1.5 hover:bg-muted/50 transition-colors"
+            title="Show right panel"
+          >
+            <PanelRightOpen className="h-4 w-4 text-muted-foreground" />
+          </button>
+        )}
+        {rightOpen && (
+          <div className="relative flex">
+            <button
+              onClick={() => setRightOpen(false)}
+              className="absolute left-1 top-1 z-10 rounded p-0.5 hover:bg-muted"
+              title="Hide right panel"
+            >
+              <PanelRightClose className="h-3.5 w-3.5 text-muted-foreground" />
+            </button>
+            <SidebarRight />
+          </div>
+        )}
       </div>
+      <Onboarding />
     </div>
   );
 }

@@ -1,45 +1,45 @@
 "use client";
 
 import { useEditorStore } from "@/stores/editor-store";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Button } from "@/components/ui/button";
 import type { AnyLayer, LayerType, LayerConfigMap } from "@/lib/editor/types";
+import { LAYER_MULTIPLICITY } from "@/lib/editor/types";
 import { BackgroundPanel } from "./panels/background-panel";
-import { TitlePanel } from "./panels/title-panel";
-import { SubtitlePanel } from "./panels/subtitle-panel";
-import { ScreenshotPanel } from "./panels/screenshot-panel";
+import { TextPanel } from "./panels/text-panel";
+import { ImagePanel } from "./panels/image-panel";
 import { DevicePanel } from "./panels/device-panel";
+import { registry } from "@/lib/editor/registry";
 import {
   Paintbrush,
   Type,
-  TextCursorInput,
   Image,
   Smartphone,
   ChevronDown,
   ChevronRight,
+  ChevronUp,
   Eye,
   EyeOff,
   Lock,
   Unlock,
   Trash2,
   Plus,
+  Copy,
+  Layers,
 } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 
 const LAYER_ICONS: Record<LayerType, React.ComponentType<{ className?: string }>> = {
   background: Paintbrush,
-  title: Type,
-  subtitle: TextCursorInput,
-  screenshot: Image,
+  text: Type,
+  image: Image,
   device: Smartphone,
 };
 
 const LAYER_LABELS: Record<LayerType, string> = {
   background: "Background",
-  title: "Title",
-  subtitle: "Subtitle",
-  screenshot: "Image",
+  text: "Title & Subtitle",
+  image: "Image",
   device: "Device",
 };
 
@@ -52,22 +52,29 @@ const PANEL_COMPONENTS: Record<
   }>
 > = {
   background: BackgroundPanel,
-  title: TitlePanel,
-  subtitle: SubtitlePanel,
-  screenshot: ScreenshotPanel,
+  text: TextPanel,
+  image: ImagePanel,
   device: DevicePanel,
 };
+
+const ALL_LAYER_TYPES: LayerType[] = ["background", "text", "image", "device"];
 
 export function SidebarRight() {
   const slides = useEditorStore((s) => s.slides);
   const activeSlideIndex = useEditorStore((s) => s.activeSlideIndex);
+  const activePresetId = useEditorStore((s) => s.activePresetId);
   const updateLayerConfig = useEditorStore((s) => s.updateLayerConfig);
   const toggleLayerVisibility = useEditorStore((s) => s.toggleLayerVisibility);
   const toggleLayerLock = useEditorStore((s) => s.toggleLayerLock);
   const removeLayer = useEditorStore((s) => s.removeLayer);
   const addLayer = useEditorStore((s) => s.addLayer);
+  const duplicateLayer = useEditorStore((s) => s.duplicateLayer);
+  const moveLayerUp = useEditorStore((s) => s.moveLayerUp);
+  const moveLayerDown = useEditorStore((s) => s.moveLayerDown);
+  const applyPreset = useEditorStore((s) => s.applyPreset);
 
   const [expandedLayers, setExpandedLayers] = useState<Set<string>>(new Set());
+  const [showPresetPicker, setShowPresetPicker] = useState(false);
 
   const currentSlide = slides[activeSlideIndex];
   const layers = currentSlide?.layers || [];
@@ -84,16 +91,18 @@ export function SidebarRight() {
     });
   };
 
-  // Check which layer types are already present
+  // Determine which layer types can be added
   const existingTypes = new Set(layers.map((l) => l.type));
+  const addableTypes = ALL_LAYER_TYPES.filter((t) => {
+    if (LAYER_MULTIPLICITY[t] === "multiple") return true;
+    return !existingTypes.has(t);
+  });
 
-  // Layer types that can be added (not yet in slide)
-  const addableTypes: LayerType[] = (
-    ["background", "title", "subtitle", "screenshot", "device"] as LayerType[]
-  ).filter((t) => !existingTypes.has(t));
+  // Get active preset name
+  const activePreset = activePresetId ? registry.getPreset(activePresetId) : null;
 
   return (
-    <div className="flex w-64 flex-col border-l bg-card">
+    <div className="flex w-64 shrink-0 flex-col border-l bg-card overflow-hidden">
       <div className="flex items-center justify-between border-b px-3 py-2">
         <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
           Layers
@@ -103,8 +112,46 @@ export function SidebarRight() {
         )}
       </div>
 
-      <ScrollArea className="flex-1">
+      <div className="flex-1 overflow-y-auto">
         <div className="p-2">
+          {/* Layout toggle */}
+          <div className="mb-2">
+            <div
+              className="flex items-center gap-2 rounded-lg border bg-muted/30 px-3 py-2 cursor-pointer hover:bg-muted/50 transition-colors"
+              onClick={() => setShowPresetPicker(!showPresetPicker)}
+            >
+              <Layers className="h-3.5 w-3.5 text-muted-foreground" />
+              <span className="text-xs font-medium flex-1">Layout</span>
+              <span className="text-xs text-muted-foreground">
+                {activePreset?.name || "None"}
+              </span>
+              {showPresetPicker ? (
+                <ChevronDown className="h-3 w-3 text-muted-foreground" />
+              ) : (
+                <ChevronRight className="h-3 w-3 text-muted-foreground" />
+              )}
+            </div>
+            {showPresetPicker && (
+              <div className="mt-1 rounded-md border bg-popover p-1">
+                {registry.getAllPresets().map((preset) => (
+                  <button
+                    key={preset.id}
+                    onClick={() => {
+                      applyPreset(preset.id);
+                      setShowPresetPicker(false);
+                    }}
+                    className={cn(
+                      "flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-xs hover:bg-muted",
+                      activePresetId === preset.id && "bg-muted font-medium"
+                    )}
+                  >
+                    {preset.name}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
           {layers.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-8 text-center">
               <p className="text-sm text-muted-foreground">No layers yet</p>
@@ -114,11 +161,13 @@ export function SidebarRight() {
             </div>
           ) : (
             <div className="space-y-1">
-              {layers.map((layer) => {
+              {layers.map((layer, index) => {
                 const Icon = LAYER_ICONS[layer.type];
                 const label = LAYER_LABELS[layer.type];
                 const isExpanded = expandedLayers.has(layer.id);
                 const PanelComponent = PANEL_COMPONENTS[layer.type];
+                const isFirst = index === 0;
+                const isLast = index === layers.length - 1;
 
                 return (
                   <div key={layer.id} className="rounded-lg border">
@@ -145,6 +194,34 @@ export function SidebarRight() {
                         className="flex items-center gap-0.5"
                         onClick={(e) => e.stopPropagation()}
                       >
+                        {/* Reorder buttons */}
+                        <button
+                          onClick={() => moveLayerUp(layer.id)}
+                          disabled={isFirst}
+                          className="rounded p-0.5 hover:bg-muted disabled:opacity-30"
+                          title="Move up"
+                        >
+                          <ChevronUp className="h-3 w-3 text-muted-foreground" />
+                        </button>
+                        <button
+                          onClick={() => moveLayerDown(layer.id)}
+                          disabled={isLast}
+                          className="rounded p-0.5 hover:bg-muted disabled:opacity-30"
+                          title="Move down"
+                        >
+                          <ChevronDown className="h-3 w-3 text-muted-foreground" />
+                        </button>
+
+                        {/* Duplicate */}
+                        <button
+                          onClick={() => duplicateLayer(layer.id)}
+                          className="rounded p-0.5 hover:bg-muted"
+                          title="Duplicate layer"
+                        >
+                          <Copy className="h-3 w-3 text-muted-foreground" />
+                        </button>
+
+                        {/* Visibility */}
                         <button
                           onClick={() => toggleLayerVisibility(layer.id)}
                           className="rounded p-0.5 hover:bg-muted"
@@ -156,17 +233,8 @@ export function SidebarRight() {
                             <EyeOff className="h-3 w-3 text-muted-foreground" />
                           )}
                         </button>
-                        <button
-                          onClick={() => toggleLayerLock(layer.id)}
-                          className="rounded p-0.5 hover:bg-muted"
-                          title={layer.locked ? "Unlock" : "Lock"}
-                        >
-                          {layer.locked ? (
-                            <Lock className="h-3 w-3 text-muted-foreground" />
-                          ) : (
-                            <Unlock className="h-3 w-3 text-muted-foreground" />
-                          )}
-                        </button>
+
+                        {/* Delete */}
                         <button
                           onClick={() => removeLayer(layer.id)}
                           className="rounded p-0.5 hover:bg-destructive/10 hover:text-destructive"
@@ -194,7 +262,7 @@ export function SidebarRight() {
             </div>
           )}
         </div>
-      </ScrollArea>
+      </div>
     </div>
   );
 }
